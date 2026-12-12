@@ -69,6 +69,30 @@ function cforms2_sanitize_ids($t) {
 
 }
 
+/**
+ * Escape a user-supplied field value for output in the form markup and
+ * neutralise shortcode brackets.
+ *
+ * esc_attr() and esc_textarea() leave '[' and ']' untouched, so a value
+ * supplied via the request (URL pre-fill or a re-submission) may contain
+ * text such as "[some_shortcode attr=value]". The cforms2/form dynamic block
+ * is inserted into the content by WP's do_blocks() before do_shortcode()
+ * runs over it, so such text would be executed as a shortcode by the server.
+ * Encoding the brackets as entities keeps the literal characters visible to
+ * the visitor while breaking up any shortcode syntax before it can reach
+ * do_shortcode().
+ *
+ * @param string $value Raw field value.
+ * @param string $context 'attr' for value attributes, 'textarea' for
+ *                        textarea element text.
+ * @return string Escaped and bracket-neutralised value.
+ */
+function cforms2_esc_field_value($value, $context) {
+    $escaped = $context === 'textarea' ? esc_textarea($value) : esc_attr($value);
+    return str_replace(array('[', ']'), array('&#91;', '&#93;'), $escaped);
+
+}
+
 /** map data */
 function cforms2_all_tracks($session) {
     $t = array();

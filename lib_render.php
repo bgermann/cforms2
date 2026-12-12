@@ -530,7 +530,7 @@ function cforms2($no = '', $customfields = array()) {
 
                     $clear = $field_clear ? ' data-cf-clear="1"' : '';
 
-                    $field = '<input' . $h5 . $readonly . $disabled . ' type="' . $type . '" name="' . esc_attr($input_name) . '" id="' . esc_attr($input_id) . '" class="' . $field_class . '" value="' . esc_attr($field_value) . '"' . $clear . ' title="' . esc_attr($fieldTitle) . '"/>';
+                    $field = '<input' . $h5 . $readonly . $disabled . ' type="' . $type . '" name="' . esc_attr($input_name) . '" id="' . esc_attr($input_id) . '" class="' . $field_class . '" value="' . cforms2_esc_field_value($field_value, 'attr') . '"' . $clear . ' title="' . esc_attr($fieldTitle) . '"/>';
                     if (!empty($reg_exp))
                         $field .= '<input type="hidden" name="' . esc_attr($input_name) . '_regexp" id="' . esc_attr($input_id) . '_regexp" value="' . esc_attr($reg_exp) . '" title="' . esc_attr($fieldTitle) . '"/>';
 
@@ -550,13 +550,13 @@ function cforms2($no = '', $customfields = array()) {
                     if (preg_match('/^<([a-zA-Z0-9]+)>$/', $field_value, $getkey))
                         $field_value = isset($_GET[$getkey[1]]) && is_string($_GET[$getkey[1]]) ? $_GET[$getkey[1]] : '';
 
-                    $field .= '<li class="cf_hidden"><input type="hidden" class="cfhidden" name="' . esc_attr($input_name) . '" id="' . esc_attr($input_id) . '" value="' . esc_attr($field_value) . '" title="' . esc_attr($fieldTitle) . '"/></li>';
+                    $field .= '<li class="cf_hidden"><input type="hidden" class="cfhidden" name="' . esc_attr($input_name) . '" id="' . esc_attr($input_id) . '" value="' . cforms2_esc_field_value($field_value, 'attr') . '" title="' . esc_attr($fieldTitle) . '"/></li>';
                     break;
 
                 case "textarea":
                     $clear = $field_clear ? ' data-cf-clear="1"' : '';
 
-                    $field = '<textarea' . $readonly . $disabled . ' cols="30" rows="8" name="' . esc_attr($input_name) . '" id="' . esc_attr($input_id) . '" class="' . $field_class . '"' . $clear . ' title="' . esc_attr($fieldTitle) . '">' . esc_textarea($field_value) . '</textarea>';
+                    $field = '<textarea' . $readonly . $disabled . ' cols="30" rows="8" name="' . esc_attr($input_name) . '" id="' . esc_attr($input_id) . '" class="' . $field_class . '"' . $clear . ' title="' . esc_attr($fieldTitle) . '">' . cforms2_esc_field_value($field_value, 'textarea') . '</textarea>';
                     if (!empty($reg_exp))
                         $field .= '<input type="hidden" name="' . esc_attr($input_name) . '_regexp" id="' . esc_attr($input_id) . '_regexp" value="' . esc_attr($reg_exp) . '" title="' . esc_attr($fieldTitle) . '"/>';
                     break;
